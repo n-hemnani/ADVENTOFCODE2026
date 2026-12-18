@@ -1,10 +1,14 @@
-import time 
+''' note: there's definitely a more efficient way to do this, but i've stared
+at this for long enough. first, one could reduce the search range by only
+looping through the top left quarter of trees instead of every single tree as
+we do on line 20. secondly, with an additional data structure, one could reduce
+the nested for-loops. obviously too many nested for-loops are bad. just have
+jarvis fix it. '''
 
 forest = []
 with open("day3_input.txt") as f:
     for line in f:
         forest.append(line)
-limit = min(len(forest), len(forest[0]))
 
 # find all the trees in the forest and save them to a set
 trees = set()
@@ -13,15 +17,13 @@ for row in range(len(forest)):
         if forest[row][col] == '#':
             trees.add((row, col))
 
-# check every single square from each tree in the set
 num_trees = 0
 
-start = time.perf_counter()
-
+# check every single square from each tree in the set
 for tree in trees:
     row, col = tree[0], tree[1]
     offset = 1
-    for i in range(1, limit):
+    for i in range(1, len(forest)):
 
         # check regular squares
         if (row, col + i) in trees and (row + i, col) in trees and (row + i, col + i) in trees:
@@ -34,8 +36,5 @@ for tree in trees:
                 (row + i, col + (i - offset * 2)) in trees):
                 num_trees += 1
         i += 1
-
-end = time.perf_counter()
-print(f"Elapsed time: {end - start:.6f} seconds")
 
 print(num_trees)
